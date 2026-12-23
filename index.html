@@ -801,14 +801,11 @@
   <div style="position: relative; border: 1px solid var(--line); background: var(--card); overflow: hidden; max-width: 400px; margin: 0 auto;">
     <div style="position: absolute; top: 0; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, var(--yellow), var(--red)); z-index: 1;"></div>
     <div style="position: relative; padding-bottom: 177.78%; height: 0; overflow: hidden;">
-      <iframe
-        src="https://www.youtube-nocookie.com/embed/fCPkwvEPhYk?autoplay=0&rel=0&modestbranding=1"
-        title="TrackRSmackR — The Cookie Bouncer demo"
-        frameborder="0"
-        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-        allowfullscreen
-        style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;"
-      ></iframe>
+      <button id="play" type="button" aria-label="Play the demo video from YouTube" style="position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: transparent; color: #fff; cursor: pointer; font: 400 40px/1.1 'Bebas Neue', sans-serif; letter-spacing: 1px;">
+        <span aria-hidden="true" style="display: block; font-size: 72px; color: var(--yellow);">▶</span>
+        Play the video
+        <span style="display: block; margin-top: 12px; font: 400 16px/1.5 'Barlow', sans-serif; letter-spacing: 0; color: var(--muted);">From YouTube, which hears of you only if you press this.</span>
+      </button>
     </div>
   </div>
 </section>
@@ -837,7 +834,7 @@
     <div class="feature">
       <span class="feature-icon">🎯</span>
       <h3>You stay signed in</h3>
-      <p>Where you're signed in, you stay signed in, and you see the list. When it can't tell, or when something might be your own work, it asks you once and touches nothing until you answer.</p>
+      <p>Where you're signed in, you stay signed in, and you see the list. When it can't tell, or when something might be your own work, it asks you, and touches nothing until you answer. A sign-in question you leave for a month counts as a no. Your work is never thrown out unasked.</p>
     </div>
     <div class="feature">
       <span class="feature-icon"><img src="img/glove.svg" alt="" width="30" height="40" style="display: block;"></span>
@@ -852,7 +849,7 @@
     <div class="feature">
       <span class="feature-icon">✉️</span>
       <h3>Your email stays put</h3>
-      <p>Many sites pass your address on in disguise, some while you're still typing it. In disguise it doesn't leave the page. As it is, it waits until you've pressed a button. Links lose the number that says who you are.</p>
+      <p>Many sites pass your address on in disguise, some while you're still typing it. In disguise it goes to no other company. As it is, it waits until you've pressed a button. Links lose the number that says who you are.</p>
     </div>
     <div class="feature">
       <span class="feature-icon">📍</span>
@@ -921,7 +918,7 @@
   <h2 class="promise-title">A PRIVACY TOOL THAT DOESN'T SPY ON YOU</h2>
   <p style="color: var(--muted); font-size: 18px; max-width: 560px; margin: 0 auto; line-height: 1.7;">Everything runs on your device, and your settings stay there. The extension sends us nothing. If you buy, Stripe takes the payment and we get your email address, so we can send your key. The internet didn't ask your permission. Neither do we.</p>
   <ul class="promise-list">
-    <li>No tracking of you</li>
+    <li>No analytics, here or in the extension</li>
     <li>No cloud sync</li>
     <li>No telemetry</li>
     <li>No account required</li>
@@ -943,29 +940,15 @@
 </footer>
 
 <script>
-function joinWaitlist() {
-  const email = document.getElementById('email-input').value.trim();
-  if (!email || !email.includes('@')) {
-    document.getElementById('email-input').style.borderColor = 'var(--red)';
-    return;
-  }
-  document.getElementById('email-input').style.borderColor = 'var(--green)';
-  document.querySelector('.form-row button').textContent = '✓ YOU\'RE IN';
-  document.querySelector('.form-row button').style.background = 'var(--green)';
-  document.querySelector('.form-row button').disabled = true;
-  // Hook up to your email service here
-}
-
-// Intersection observer for step animations
-const steps = document.querySelectorAll('.step');
-const observer = new IntersectionObserver((entries) => {
-  entries.forEach(e => {
-    if (e.isIntersecting) e.target.style.animationPlayState = 'running';
-  });
-}, { threshold: 0.2 });
-steps.forEach(s => {
-  s.style.animationPlayState = 'paused';
-  observer.observe(s);
+// YouTube gets nothing from a visit here until somebody wants to see the video.
+document.getElementById('play').addEventListener('click', ({ currentTarget }) => {
+  const player = document.createElement('iframe');
+  player.src = 'https://www.youtube-nocookie.com/embed/fCPkwvEPhYk?autoplay=1&rel=0';
+  player.title = 'TrackRSmackR — The Cookie Bouncer demo';
+  player.allow = 'autoplay; encrypted-media; picture-in-picture';
+  player.allowFullscreen = true;
+  player.style.cssText = 'position: absolute; inset: 0; width: 100%; height: 100%; border: 0;';
+  currentTarget.replaceWith(player);
 });
 </script>
 <!-- ThinkWell Labs Network Footer -->
