@@ -794,16 +794,27 @@
   </div>
 </div>
 
-<!-- DEMO VIDEO -->
+<!-- THE SMACK: an animation, not a recording of the extension -->
+<section id="smack" style="padding: 60px 20px; max-width: 960px; margin: 0 auto; text-align: center;">
+  <div style="position: relative; border: 1px solid var(--line); background: #000; overflow: hidden;">
+    <div style="position: absolute; top: 0; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, var(--yellow), var(--red)); z-index: 1;"></div>
+    <video id="clip" src="smack.mp4" width="640" height="360" muted playsinline preload="auto" style="display: block; width: 100%; height: auto; cursor: pointer;" aria-label="Animation: a robot bug marked Tracking flies at the screen, a gloved hand smacks it to pieces, and trackrsmackr.com appears in the smoke"></video>
+  </div>
+  <button id="again" type="button" class="btn-secondary" style="margin-top: 20px;">🥊 Smack it</button>
+  <h2 class="section-title" style="margin: 40px auto 12px; font-size: clamp(34px, 5.4vw, 60px); line-height: 1.05;">TrackRSmackR is the most advanced tracker smacker software that has ever been an extension.</h2>
+  <p style="font: 600 clamp(20px, 3vw, 28px)/1.4 'Barlow Condensed', sans-serif; color: var(--yellow);">And we mean it! <a href="https://chromewebstore.google.com/detail/amhiadljjkjcndlplcmifcgnahgilajl" target="_blank" rel="noopener" style="color: var(--cyan);">Try it!</a></p>
+</section>
+
+<!-- THE COMMERCIAL -->
 <section id="video" style="padding: 60px 20px; max-width: 960px; margin: 0 auto; text-align: center;">
-  <span class="section-label">The free version in action</span>
-  <h2 class="section-title" style="margin-bottom: 32px;">WHERE THE BOUNCER STARTED</h2>
+  <span class="section-label">The Cookie Bouncer</span>
+  <h2 class="section-title" style="margin-bottom: 32px;">WATCH OUR COMMERCIAL</h2>
   <div style="position: relative; border: 1px solid var(--line); background: var(--card); overflow: hidden; max-width: 400px; margin: 0 auto;">
     <div style="position: absolute; top: 0; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, var(--yellow), var(--red)); z-index: 1;"></div>
     <div style="position: relative; padding-bottom: 177.78%; height: 0; overflow: hidden;">
-      <button id="play" type="button" aria-label="Play the demo video from YouTube" style="position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: transparent; color: #fff; cursor: pointer; font: 400 40px/1.1 'Bebas Neue', sans-serif; letter-spacing: 1px;">
+      <button id="play" type="button" aria-label="Play the commercial from YouTube" style="position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: transparent; color: #fff; cursor: pointer; font: 400 40px/1.1 'Bebas Neue', sans-serif; letter-spacing: 1px;">
         <span aria-hidden="true" style="display: block; font-size: 72px; color: var(--yellow);">▶</span>
-        Play the video
+        Play the commercial
         <span style="display: block; margin-top: 12px; font: 400 16px/1.5 'Barlow', sans-serif; letter-spacing: 0; color: var(--muted);">From YouTube, which hears of you only if you press this.</span>
       </button>
     </div>
@@ -945,16 +956,26 @@
 </footer>
 
 <script>
-// YouTube gets nothing from a visit here until somebody wants to see the video.
+// YouTube gets nothing from a visit here until somebody wants to see the commercial.
 document.getElementById('play').addEventListener('click', ({ currentTarget }) => {
   const player = document.createElement('iframe');
   player.src = 'https://www.youtube-nocookie.com/embed/fCPkwvEPhYk?autoplay=1&rel=0';
-  player.title = 'TrackRSmackR — The Cookie Bouncer demo';
+  player.title = 'TrackRSmackR — The Cookie Bouncer, the commercial';
   player.allow = 'autoplay; encrypted-media; picture-in-picture';
   player.allowFullscreen = true;
   player.style.cssText = 'position: absolute; inset: 0; width: 100%; height: 100%; border: 0;';
   currentTarget.replaceWith(player);
 });
+// The clip plays once each time it comes into view, and stops on the name. Whoever wants less motion starts it themselves.
+const clip = document.getElementById('clip');
+const again = document.getElementById('again');
+const smack = () => { clip.currentTime = 0; clip.play().catch(() => {}); };
+clip.addEventListener('ended', () => { again.textContent = '🥊 Smack it again'; });
+clip.addEventListener('click', smack);
+again.addEventListener('click', smack);
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  new IntersectionObserver((seen) => { if (seen.at(-1).isIntersecting) smack(); }, { threshold: 0.6 }).observe(clip);
+}
 </script>
 <!-- ThinkWell Labs Network Footer -->
 <footer style="margin-top:48px;padding:18px 0;border-top:1px solid rgba(255,255,255,.07);font-size:12px;color:rgba(255,255,255,.45);text-align:center;line-height:1.8">
