@@ -72,7 +72,8 @@
       <li><a href="#badge">The icon says OFF or !</a></li>
       <li><a href="#key">My license key</a></li>
       <li><a href="#refund">Refunds</a></li>
-      <li><a href="#free">Free version or Pro?</a></li>
+      <li><a href="#visit">When a visit ends</a></li>
+      <li><a href="#older">An older TrackRSmackR</a></li>
       <li><a href="#remove">Turning it off or removing it</a></li>
       <li><a href="#proxy">The proxy for Mac</a></li>
       <li><a href="#privacy">What we can see</a></li>
@@ -123,10 +124,12 @@
   <h2 id="refund">Refunds</h2>
   <p>Write to us within 14 days of paying, from the address you paid with, and we'll refund you.</p>
 
-  <h2 id="free">Free version or Pro?</h2>
-  <p>You can keep the free version for as long as you like. Pro is a separate extension with a 14-day trial, then $39 once.</p>
-  <p><b>Don't run both.</b> They fight over the same cookies. To switch one off, open <code>chrome://extensions</code> and use the switch on its card.</p>
-  <p>If a site won't let you sign in with the free version, switch it off there, sign in, and let us know which site it was.</p>
+  <h2 id="visit">When a visit ends</h2>
+  <p>What a site left with you goes when your visit ends. That is a few seconds after you close its last tab, or about 15 minutes after that tab went on to another site. Come back sooner, and the site still knows you from before. Payments and sign-ins need that time, because they send you away and back.</p>
+  <p>Want it shorter or longer? In the popup, look for <b>A tab you left on another site</b> and choose 2, 15 or 60 minutes.</p>
+
+  <h2 id="older">An older TrackRSmackR</h2>
+  <p><b>Remove it before you use Pro.</b> Two bouncers end up fighting over the same cookies. Open <code>chrome://extensions</code> and click <b>Remove</b> on the older one's card.</p>
 
   <h2 id="remove">Turning it off or removing it</h2>
   <p>Open <code>chrome://extensions</code>. The switch turns it off, and <b>Remove</b> deletes it together with its settings and history.</p>
@@ -136,6 +139,10 @@
   <p>It comes with Pro and covers the other apps on your Mac. We attach it to the email with your key. It is set up in Terminal, and the <code>README.md</code> file inside explains how.</p>
   <h3>My internet stopped working</h3>
   <p>In Terminal, go to the proxy's folder and run <code>./smackr.sh off</code>. Your Mac then connects directly again.</p>
+  <h3>A site says I'm a robot, or won't open</h3>
+  <p>Some sites take the proxy for a bot and refuse a visit now and then. Load the page again. If it keeps happening, write the site on a line of its own in <code>~/.trackrsmackr/passthrough.txt</code>, like <code>example.com</code>, and start the proxy again. It then leaves that site alone.</p>
+  <h3>How long does a visit last for the proxy?</h3>
+  <p>The proxy can't see tabs. For it, a visit ends when a site's pages have asked for nothing for 15 minutes, or when you come to the site from elsewhere without a tracker's cookie. One exception: if another site sends you back with a form within those 15 minutes, as a bank can during a payment, it counts as the same visit, and trackers are sent the same fake ID as before.</p>
 
   <h2 id="privacy">What we can see</h2>
   <p>Nothing from the extension. It works on your computer and sends us nothing, so we can't look anything up for you. We only know what you put in your message and, if you bought Pro, the details of your payment. Everything is in the <a href="https://sugarcypher.github.io/trackrsmackr-privacy.html/">privacy policy</a>.</p>
