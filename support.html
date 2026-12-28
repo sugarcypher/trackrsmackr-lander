@@ -136,11 +136,15 @@
   <p>Cookies it already changed stay changed. Tracker IDs that were replaced can't be brought back.</p>
 
   <h2 id="proxy">The proxy for Mac</h2>
-  <p>It comes with Pro and covers the other apps on your Mac. We attach it to the email with your key. It is set up in Terminal, and the <code>README.md</code> file inside explains how.</p>
+  <p>It comes with Pro and covers the other apps on your Mac. The email with your key has the link. Open <b>TrackRSmackR Proxy</b> and press <b>Set it up</b>. It does the work, and asks you one question on the way: whether your Mac may trust its certificate. It explains what that means first. It needs macOS 13 or later.</p>
+  <h3>macOS won't let me open it</h3>
+  <p>Try to open it once. Then open <b>System Settings</b>, click <b>Privacy &amp; Security</b>, scroll down and click <b>Open Anyway</b>. You only do that once.</p>
   <h3>My internet stopped working</h3>
-  <p>In Terminal, go to the proxy's folder and run <code>./smackr.sh off</code>. Your Mac then connects directly again.</p>
+  <p>Open <b>TrackRSmackR Proxy</b> in your Applications folder and press <b>Switch off</b>. Your Mac then connects directly again. If the app is gone: <b>System Settings</b>, <b>Network</b>, click your network, <b>Details</b>, <b>Proxies</b>, and switch off both web proxies.</p>
+  <h3>How do I get rid of it?</h3>
+  <p>Press <b>Remove everything</b> in the app. Don't just put the app in the Trash: the proxy goes on without it.</p>
   <h3>A site says I'm a robot, or won't open</h3>
-  <p>Some sites take the proxy for a bot and refuse a visit now and then. Load the page again. If it keeps happening, write the site on a line of its own in <code>~/.trackrsmackr/passthrough.txt</code>, like <code>example.com</code>, and start the proxy again. It then leaves that site alone.</p>
+  <p>Some sites take the proxy for a bot and refuse a visit now and then. Load the page again. If it keeps happening, open <b>TrackRSmackR Proxy</b>, type the site's address and press <b>Leave it alone</b>. The proxy then passes that site on unopened, trackers and all.</p>
   <h3>How long does a visit last for the proxy?</h3>
   <p>The proxy can't see tabs. For it, a visit ends when a site's pages have asked for nothing for 15 minutes, or when you come to the site from elsewhere without a tracker's cookie. One exception: if another site sends you back with a form within those 15 minutes, as a bank can during a payment, it counts as the same visit, and trackers are sent the same fake ID as before.</p>
 
