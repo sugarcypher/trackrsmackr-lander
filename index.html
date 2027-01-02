@@ -812,6 +812,26 @@
   </div>
 </section>
 
+<!-- THE FILM: HOW IT WORKS. Our own file, and nothing of it is loaded before somebody presses Play. -->
+<section id="how" style="padding: 60px 20px; max-width: 1100px; margin: 0 auto; text-align: center;">
+  <span class="section-label">Side by side</span>
+  <h2 class="section-title" style="margin-bottom: 16px;">HOW IT WORKS AND WHAT IT DOES</h2>
+  <p class="section-body" style="margin: 0 auto 28px;">The same website, opened twice. Left in an ordinary browser, right with TrackRSmackR Pro. Watch where the cookies go, and what each side has left at the end.</p>
+  <div style="position: relative; border: 1px solid var(--line); background: var(--card); overflow: hidden;">
+    <div style="position: absolute; top: 0; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, var(--yellow), var(--red)); z-index: 1;"></div>
+    <video id="film" controls playsinline preload="none" poster="img/film-017.00.jpg" width="1920" height="1080" aria-label="How TrackRSmackR Pro works, side by side with an ordinary browser" aria-describedby="film-words" style="display: block; width: 100%; height: auto;">
+      <source src="TrackRSmackR-how-it-works.mp4" type="video/mp4">
+    </video>
+  </div>
+  <p id="film-words" class="section-body" style="margin: 18px auto 0; font-size: 15px;">1 minute 53. The sound is only music, so it works with the sound off, too. The numbers are from one test run on January 2, 2027: five public websites, nobody signed in, Pro 2.2.14. After leaving, 421 cookies were still there in the ordinary browser, and none with Pro.</p>
+</section>
+<script>
+// The song at the bottom of the page is the one in the film. Only one of them plays.
+addEventListener('DOMContentLoaded', () => {
+  const both = [document.getElementById('film'), document.getElementById('site-audio')].filter(Boolean);
+  both.forEach((one) => one.addEventListener('play', () => both.forEach((other) => { if (other !== one) other.pause(); })));
+});
+</script>
 
 <!-- FEATURES -->
 <section id="features" style="padding-top: 0;">
