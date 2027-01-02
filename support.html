@@ -92,7 +92,7 @@
   <h3>Still can't sign in?</h3>
   <p>In the same place, look at <b>Blocked sites</b>. If the site is listed, click <b>Unblock</b> next to it and try again.</p>
   <h3>The site opens, but part of it doesn't work</h3>
-  <p>Open <b>Browsing gloves</b>. If the site is listed there with a worker that was refused, didn't start or couldn't do all it wanted to, add it under <b>Sites that break with the gloves on</b>, click <b>Save</b> and reload. Code editors and games that run in the browser are the usual ones. Video, music and barcode pages can also be slowed or thrown off by the gloves. You can take them off in the same place.</p>
+  <p>A few sites forbid our disguise. Then Pro asks you, in a notification and at the top of the popup. <b>Use it, less protected</b> makes the site work normally, but it sees your real device; for your privacy, we recommend not using such a site. <b>Keep full protection</b> leaves those parts stopped. Changed your mind? Open <b>Browsing gloves</b> and add the site under <b>Sites that break with the gloves on</b>, or take it off there, click <b>Save</b> and reload. Video, music and barcode pages can also be slowed or thrown off by the gloves. You can take them off in the same place.</p>
   <h3>A map or store finder is a mile off</h3>
   <p>That's us. Open <b>Browsing gloves</b> and turn off <b>Blur my location</b>, or add the site to <b>Sites you're forced to trust</b>.</p>
   <h3>It asks whether a drawing or a game is mine</h3>
@@ -136,11 +136,15 @@
   <p>Cookies it already changed stay changed. Tracker IDs that were replaced can't be brought back.</p>
 
   <h2 id="proxy">The proxy for Mac</h2>
-  <p>It comes with Pro and covers the other apps on your Mac. We attach it to the email with your key. It is set up in Terminal, and the <code>README.md</code> file inside explains how.</p>
+  <p>It comes with Pro and covers the other apps on your Mac. The email with your key has the link. Open <b>TrackRSmackR Proxy</b> and press <b>Set it up</b>. It does the work, and asks you one question on the way: whether your Mac may trust its certificate. It explains what that means first. It needs macOS 15 or later.</p>
+  <h3>macOS won't let me open it</h3>
+  <p>Try to open it once. Then open <b>System Settings</b>, click <b>Privacy &amp; Security</b>, scroll down and click <b>Open Anyway</b>. You only do that once.</p>
   <h3>My internet stopped working</h3>
-  <p>In Terminal, go to the proxy's folder and run <code>./smackr.sh off</code>. Your Mac then connects directly again.</p>
+  <p>Open <b>TrackRSmackR Proxy</b> in your Applications folder and press <b>Switch off</b>. Your Mac then connects directly again. If the app is gone: <b>System Settings</b>, <b>Network</b>, click your network, <b>Details</b>, <b>Proxies</b>, and switch off both web proxies.</p>
+  <h3>How do I get rid of it?</h3>
+  <p>Press <b>Remove everything</b> in the app. Don't just put the app in the Trash: the proxy goes on without it.</p>
   <h3>A site says I'm a robot, or won't open</h3>
-  <p>Some sites take the proxy for a bot and refuse a visit now and then. Load the page again. If it keeps happening, write the site on a line of its own in <code>~/.trackrsmackr/passthrough.txt</code>, like <code>example.com</code>, and start the proxy again. It then leaves that site alone.</p>
+  <p>Some sites take the proxy for a bot and refuse a visit now and then. Load the page again. If it keeps happening, open <b>TrackRSmackR Proxy</b>, type the site's address and press <b>Leave it alone</b>. The proxy then passes that site on unopened, trackers and all.</p>
   <h3>How long does a visit last for the proxy?</h3>
   <p>The proxy can't see tabs. For it, a visit ends when a site's pages have asked for nothing for 15 minutes, or when you come to the site from elsewhere without a tracker's cookie. One exception: if another site sends you back with a form within those 15 minutes, as a bank can during a payment, it counts as the same visit, and trackers are sent the same fake ID as before.</p>
 
